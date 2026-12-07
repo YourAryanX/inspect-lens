@@ -1,0 +1,29 @@
+{
+  "name": "hoverlens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HoverLens — universal AI-ready web element inspector",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:chrome": "wxt build -b chrome",
+    "build:firefox": "wxt build -b firefox --mv3",
+    "build:safari-prep": "node scripts/safari-prep.mjs",
+    "zip": "node scripts/zip-builds.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3",
+    "wxt": "^0.20.6"
+  }
+}

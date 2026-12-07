@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HoverLens Settings</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="top-bar">
+        <div class="brand">
+          <img src="/icon/48.png" alt="HoverLens" width="32" height="32" />
+          <div>
+            <h1>HoverLens Settings</h1>
+            <p class="muted">Universal AI-ready web element inspector · Hover any label for help &amp; examples</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="exportBtn" class="btn btn-secondary">Export JSON</button>
+          <button id="importBtn" class="btn btn-secondary">Import JSON</button>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </div>
+      </header>
+
+      <section id="onboardingCard" class="onboarding hidden">
+        <div class="onboarding-head">
+          <h2>Welcome to HoverLens</h2>
+          <button id="dismissOnboarding" class="btn btn-primary">Got it</button>
+        </div>
+        <p><strong>The 3-step loop:</strong> Hold <kbd>Ctrl</kbd> (or <kbd>Cmd</kbd> on macOS), hover any element to inspect its validated selector, and left- or right-click to copy a compact AI-ready description.</p>
+        <p><strong>Why permissions are requested:</strong></p>
+        <ul>
+          <li><strong>All websites (<code>&lt;all_urls&gt;</code> &amp; <code>all_frames</code>):</strong> Lets you inspect elements and cross-origin iframes on any page you visit.</li>
+          <li><strong>Storage:</strong> Saves your preferences, per-site disable list, and up to 20 recent copies locally.</li>
+          <li><strong>Clipboard / Offscreen:</strong> Writes copied descriptions reliably even on pages that restrict clipboard access.</li>
+        </ul>
+      </section>
+
+      <section class="card preview-banner">
+        <div class="preview-info">
+          <span class="preview-pill">Live Preview</span>
+          <h2>Hover Card &amp; Highlight Preview</h2>
+          <p class="muted">Updates live as you change Theme, Highlight Style, Density, Format, Measurements, or Token Estimate.</p>
+        </div>
+        <div class="preview-stage">
+          <div id="previewHighlight" class="preview-highlight" data-style="outline-tint">
+            <span id="previewMeasure" class="preview-measure">140 × 38</span>
+            <span class="preview-target-btn">Save Changes</span>
+          </div>
+          <div id="previewCard" class="preview-card" data-density="compact">
+            <div class="preview-head">
+              <span class="preview-tag">&lt;button&gt;</span>
+              <span class="preview-id">#save-btn</span>
+            </div>
+            <div class="preview-name">Save Changes</div>
+            <div id="previewSelector" class="preview-selector">[data-testid="save-changes"]</div>
+            <div class="preview-meta">
+              <span id="previewMetaLeft">COMPACT · ≈ 24 tok (-68%)</span>
+              <span class="preview-meta-action">
+                Click
+                <svg class="preview-mouse-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="1.5" width="9" height="13" rx="4.5"/><line x1="8" y1="4.2" x2="8" y2="6.8"/></svg>
+                to copy
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section class="card">
+          <h2 data-tooltip-id="sec-general">General <span class="tip-dot" aria-hidden="true">?</span></h2>
+          <label class="row" data-tooltip-id="enabled">
+            <span>Enable HoverLens</span>
+            <input type="checkbox" id="enabled" />
+          </label>
+          <label class="field">
+            <span data-tooltip-id="activationKey">Activation Key <span class="tip-dot" aria-hidden="true">?</span></span>
+            <select id="activationKey">
+              <option value="auto">Auto (Ctrl on Win/Linux, Cmd on macOS)</option>
+              <option value="ctrl">Ctrl</option>
+              <option value="meta">Cmd / Meta</option>
+              <option value="alt">Alt</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-tooltip-id="toggleShortcut">Secondary Toggle Shortcut <span class="tip-dot" aria-hidden="true">?</span></span>
+            <input type="text" id="toggleShortcut" data-shortcut-recorder readonly placeholder="Click and press shortcut (e.g. Alt+Shift+H)" />
+          </label>
+          <label class="field">
+            <span data-tooltip-id="copyCurrentShortcut">Copy Current Element Shortcut <span class="tip-dot" aria-hidden="true">?</span></span>
+            <input type="text" id="copyCurrentShortcut" data-shortcut-recorder readonly placeholder="Click and press shortcut (e.g. Alt+Shift+C)" />
+          </label>
+          <label class="field">
+            <span data-tooltip-id="toggleDetailsShortcut">Toggle Details Shortcut <span class="tip-dot" aria-hidden="true">?</span></span>
+            <input type="text" id="toggleDetailsShortcut" data-shortcut-recorder readonly placeholder="Click and press shortcut (e.g. Alt+Shift+D)" />
+          </label>
+          <label class="field">
+            <span data-tooltip-id="theme">Theme <span class="tip-dot" aria-hidden="true">?</span></span>
+            <select id="theme">
+              <option value="system">System</option>
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-tooltip-id="popupPlacement">Popup Placement <span class="tip-dot" aria-hidden="true">?</span></span>
+            <select id="popupPlacement">
+              <option value="auto">Auto (flip at viewport edges)</option>
+              <option value="top-right">Top Right</option>
+              <option value="bottom-right">Bottom Right</option>
+              <option value="top-left">Top Left</option>
+              <option value="bottom-left">Bottom Left</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2 data-tooltip-id="sec-inspection">Inspection <span class="tip-dot" aria-hidden="true">?</span></h2>
+          <label class="field">
+            <span data-tooltip-id="highlightStyle">Highlight Style <span class="tip-dot" aria-hidden="true">?</span></span>
+            <select id="highlightStyle">
+              <option value="outline-tint">Outline + 10% Tint</option>
+              <option value="solid-outline">Solid Outline Only</option>
+              <option value="subtle">Subtle 1px Outline</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-tooltip-id="popupDensity">Popup Density <span class="tip-dot" aria-hidden="true">?</span></span>
+            <select id="popupDensity">
+              <option value="compact">Compact</option>
+              <option value="comfortable">Comfortable</option>
+            </select>
+          </label>
+          <label class="row" data-tooltip-id="includeParentContext">
+            <span>Include Parent &amp; Grandparent Context</span>
+            <input type="checkbox" id="includeParentContext" />
+          </label>
+          <label class="row" data-tooltip-id="showMeasurements">
+            <span>Show Element Measurements (px)</span>
+            <input type="checkbox" id="showMeasurements" />
+          </label>
+          <label class="row" data-tooltip-id="multiSelectEnabled">
+            <span>Enable Multi-Select Tray</span>
+            <input type="checkbox" id="multiSelectEnabled" />
+          </label>
+          <label class="field">
+            <span data-tooltip-id="multiSelectKey">Multi-Select Modifier <span class="tip-dot" aria-hidden="true">?</span></span>
+            <select id="multiSelectKey">
+              <option value="shift">Shift + Click</option>
+              <option value="alt">Alt + Click</option>
+            </select>
+          </label>
+          <label class="row" data-tooltip-id="autoClearMultiSelect">
+            <span>Auto-clear Tray After Copy All</span>
+            <input type="checkbox" id="autoClearMultiSelect" />
+          </label>
+          <label class="field">
+            <span data-tooltip-id="testIdAttributes">Test ID Attributes (comma-separated) <span class="tip-dot" aria-hidden="true">?</span></span>
+            <input type="text" id="testIdAttributes" placeholder="data-testid, data-test, data-cy" />
+          </label>
+        </section>
+
+        <section class="card">
+          <h2 data-tooltip-id="sec-clipboard">Clipboard &amp; Output <span class="tip-dot" aria-hidden="true">?</span></h2>
+          <label class="field">
+            <span data-tooltip-id="defaultFormat">Default Output Format <span class="tip-dot" aria-hidden="true">?</span></span>
+            <select id="defaultFormat">
+              <option value="compact">Compact (AI-ready)</option>
+              <option value="css">CSS Selector</option>
+              <option value="xpath">XPath</option>
+              <option value="playwright">Playwright Locator</option>
+              <option value="detailed">Detailed Developer</option>
+              <option value="json">JSON (v1.0)</option>
+            </select>
+          </label>
+          <div class="field">
+            <span data-tooltip-id="tokenOptimization">Token Optimization Level <span class="tip-dot" aria-hidden="true">?</span></span>
+            <div id="tokenOptControl" class="segmented-control" role="radiogroup" aria-label="Token Optimization Level">
+              <button type="button" class="seg-btn" data-opt="high">High (Minimal)</button>
+              <button type="button" class="seg-btn" data-opt="medium">Medium</button>
+              <button type="button" class="seg-btn" data-opt="low">Low (Rich)</button>
+            </div>
+          </div>
+          <label class="field">
+            <span data-tooltip-id="batchFormat">Multi-Select Batch Format <span class="tip-dot" aria-hidden="true">?</span></span>
+            <select id="batchFormat">
+              <option value="compact">Compact</option>
+              <option value="detailed">Detailed</option>
+            </select>
+          </label>
+          <label class="row" data-tooltip-id="showTokenEstimate">
+            <span>Show Token Estimate in Popup</span>
+            <input type="checkbox" id="showTokenEstimate" />
+          </label>
+          <label class="row" data-tooltip-id="allowWebsiteInteraction">
+            <span>Allow website interaction while copying</span>
+            <input type="checkbox" id="allowWebsiteInteraction" />
+          </label>
+          <p class="hint">When enabled, clicks are not suppressed while copying. Reliability varies by site (links or menus may still trigger).</p>
+          <label class="field">
+            <span data-tooltip-id="attributeAllowList">Attribute Allow List (optional, comma-separated) <span class="tip-dot" aria-hidden="true">?</span></span>
+            <input type="text" id="attributeAllowList" placeholder="Leave empty for default relevant attributes" />
+          </label>
+          <label class="field">
+            <span data-tooltip-id="attributeDenyList">Attribute Deny List (comma-separated) <span class="tip-dot" aria-hidden="true">?</span></span>
+            <input type="text" id="attributeDenyList" placeholder="e.g. data-analytics, style" />
+          </label>
+        </section>
+
+        <section class="card">
+          <h2 data-tooltip-id="sec-privacy">Privacy &amp; Sites <span class="tip-dot" aria-hidden="true">?</span></h2>
+          <label class="row" data-tooltip-id="historyEnabled">
+            <span>Save Recent Copies Locally (max 20)</span>
+            <input type="checkbox" id="historyEnabled" />
+          </label>
+          <div class="row" data-tooltip-id="clearHistoryBtn">
+            <span>Clear Local History</span>
+            <button id="clearHistoryBtn" class="btn btn-secondary">Clear History</button>
+          </div>
+          <div class="field">
+            <span data-tooltip-id="disabledOrigins">Disabled Sites (origins) <span class="tip-dot" aria-hidden="true">?</span></span>
+            <div class="inline-add">
+              <input type="text" id="newOriginInput" placeholder="https://example.com" />
+              <button id="addOriginBtn" class="btn btn-secondary">Add</button>
+            </div>
+            <ul id="disabledOriginsList" class="origin-list"></ul>
+          </div>
+          <div class="privacy-box">
+            <strong>Privacy Guarantee:</strong> HoverLens never reads password/input values, cookies, or storage, never takes screenshots, and makes zero network requests.
+          </div>
+        </section>
+      </div>
+
+      <div id="statusToast" class="status-toast" aria-live="polite"></div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

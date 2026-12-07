@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HoverLens</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="header">
+        <div class="brand">
+          <img src="/icon/32.png" alt="HoverLens" width="22" height="22" />
+          <div>
+            <h1>HoverLens</h1>
+            <span class="subtitle" id="keyBadge">Hold Ctrl + Hover + Click</span>
+          </div>
+        </div>
+        <button id="openOptions" class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+      </header>
+
+      <section class="status-card" data-tooltip-id="popup-status">
+        <div>
+          <div class="status-label" id="siteStatusLabel">Active</div>
+          <div class="status-origin" id="siteOrigin">Global status</div>
+        </div>
+        <button id="toggleSiteBtn" class="btn btn-secondary">Pause</button>
+      </section>
+
+      <section class="field">
+        <label data-tooltip-id="popup-formats">Output Format <span class="tip-dot" aria-hidden="true">?</span></label>
+        <div id="formatPills" class="format-pills" role="radiogroup" aria-label="Output Format">
+          <button type="button" class="pill-chip" data-format="compact">Compact</button>
+          <button type="button" class="pill-chip" data-format="css">CSS</button>
+          <button type="button" class="pill-chip" data-format="xpath">XPath</button>
+          <button type="button" class="pill-chip" data-format="playwright">Playwright</button>
+          <button type="button" class="pill-chip" data-format="detailed">Detailed</button>
+          <button type="button" class="pill-chip" data-format="json">JSON</button>
+        </div>
+      </section>
+
+      <section class="field">
+        <label data-tooltip-id="popup-token-opt">Token Optimization <span class="tip-dot" aria-hidden="true">?</span></label>
+        <div id="tokenOptControl" class="segmented-control" role="radiogroup" aria-label="Token Optimization">
+          <button type="button" class="seg-btn" data-opt="high">High</button>
+          <button type="button" class="seg-btn" data-opt="medium">Medium</button>
+          <button type="button" class="seg-btn" data-opt="low">Low</button>
+        </div>
+      </section>
+
+      <section class="guide">
+        <div>1. Hold <strong id="guideKey">Ctrl</strong> to arm inspection</div>
+        <div>2. Hover any element to preview its selector</div>
+        <div>3. Left- or right-click to copy cleanly</div>
+      </section>
+
+      <section class="history-section">
+        <div class="history-head">
+          <span data-tooltip-id="popup-history">Recent Copies <span class="tip-dot" aria-hidden="true">?</span></span>
+          <button id="clearHistoryBtn" class="link-btn">Clear</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="empty">No recent copies yet.</div>
+        </div>
+      </section>
+
+      <div id="popupToast" class="popup-toast" aria-live="polite"></div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

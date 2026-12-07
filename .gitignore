@@ -1,0 +1,17 @@
+# Dependencies & build caches
+node_modules/
+.wxt/
+.vite/
+
+# Build output (pre-built downloadable packs live in releases/)
+dist/
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
