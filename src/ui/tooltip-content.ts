@@ -11,7 +11,7 @@ export const TOOLTIPS: Record<string, TooltipEntry> = {
     badge: 'Section',
     title: 'General Settings',
     description:
-      'Control whether HoverLens is active, which key arms inspection, keyboard shortcuts, and visual theme.',
+      'Control whether InspectLens is active, which key arms inspection, keyboard shortcuts, and visual theme.',
   },
   'sec-inspection': {
     badge: 'Section',
@@ -29,15 +29,15 @@ export const TOOLTIPS: Record<string, TooltipEntry> = {
     badge: 'Section',
     title: 'Privacy & Sites',
     description:
-      'Manage local-only copy history and sites where HoverLens stays completely paused. Nothing is ever uploaded.',
+      'Manage local-only copy history and sites where InspectLens stays completely paused. Nothing is ever uploaded.',
   },
 
   // General settings
   enabled: {
     badge: 'Master Switch',
-    title: 'Enable HoverLens',
+    title: 'Enable InspectLens',
     description:
-      'Turns HoverLens on or off across all websites. When off, holding Ctrl/Cmd will not activate inspection.',
+      'Turns InspectLens on or off across all websites. When off, holding Ctrl/Cmd will not activate inspection.',
   },
   activationKey: {
     badge: 'Core Loop',
@@ -201,7 +201,7 @@ export const TOOLTIPS: Record<string, TooltipEntry> = {
     badge: 'Per-Site',
     title: 'Disabled Sites',
     description:
-      'List of website origins where HoverLens stays completely idle and never attaches active listeners.',
+      'List of website origins where InspectLens stays completely idle and never attaches active listeners.',
     example: 'https://docs.google.com',
   },
 
@@ -210,7 +210,7 @@ export const TOOLTIPS: Record<string, TooltipEntry> = {
     badge: 'Site Status',
     title: 'Pause or Enable on This Site',
     description:
-      'Temporarily pauses HoverLens on the current website origin (or globally if on a restricted page) without changing other sites.',
+      'Temporarily pauses InspectLens on the current website origin (or globally if on a restricted page) without changing other sites.',
   },
   'popup-formats': {
     badge: 'Quick Switch',

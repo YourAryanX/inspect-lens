@@ -1,10 +1,10 @@
-# HoverLens Store Listing & Permission Justification
+# InspectLens Store Listing & Permission Justification
 
 ## Short Description (132 chars max)
 Hold Ctrl/Cmd, hover any element, click to copy a compact AI-ready selector & description. 100% local, zero screenshots.
 
 ## Full Description
-HoverLens is a fast, privacy-first web element inspector built for developers using AI coding agents (Claude, ChatGPT, Cursor, Copilot, Antigravity, Windsurf).
+InspectLens is a fast, privacy-first web element inspector built for developers using AI coding agents (Claude, ChatGPT, Cursor, Copilot, Antigravity, Windsurf).
 
 Stop taking screenshots or digging through DevTools just to point an AI agent at a button, form field, or component:
 1. Hold **Ctrl** (or **Cmd** on macOS).

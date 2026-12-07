@@ -64,7 +64,7 @@ export async function copyTextWithLadder(
   // 3. Background / offscreen document
   try {
     const res = (await browser.runtime.sendMessage({
-      type: 'HOVERLENS_COPY_BACKGROUND',
+      type: 'INSPECTLENS_COPY_BACKGROUND',
       text,
     })) as { ok?: boolean } | undefined;
     if (res?.ok) {

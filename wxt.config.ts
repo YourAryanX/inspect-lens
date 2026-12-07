@@ -10,7 +10,7 @@ export default defineConfig({
     }
 
     return {
-      name: 'HoverLens',
+      name: 'InspectLens',
       description:
         'Hold Ctrl/Cmd, hover any element, click to copy a compact AI-ready element description. 100% local and privacy-first.',
       icons: {
@@ -25,7 +25,7 @@ export default defineConfig({
         ? {
             browser_specific_settings: {
               gecko: {
-                id: 'hoverlens@local.extension',
+                id: 'inspectlens@local.extension',
                 strict_min_version: '121.0',
               },
             },

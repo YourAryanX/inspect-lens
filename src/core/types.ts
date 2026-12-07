@@ -21,7 +21,7 @@ export type BatchFormat = 'compact' | 'detailed';
 export type SelectorConfidence = 'stable' | 'moderate' | 'fragile';
 export type TokenOptimizationLevel = 'high' | 'medium' | 'low';
 
-export interface HoverLensSettings {
+export interface InspectLensSettings {
   enabled: boolean;
   activationKey: ActivationKeyMode;
   toggleShortcut: string;
@@ -48,7 +48,7 @@ export interface HoverLensSettings {
   disabledOrigins: string[];
 }
 
-export const DEFAULT_SETTINGS: HoverLensSettings = {
+export const DEFAULT_SETTINGS: InspectLensSettings = {
   enabled: true,
   activationKey: 'auto',
   toggleShortcut: 'Alt+Shift+H',

@@ -2,7 +2,7 @@ import { formatCompact, formatCss, formatSnapshot } from '../core/formatters';
 import { calculateSavingsPercent, estimateTokens } from '../core/token-estimator';
 import type {
   ElementSnapshot,
-  HoverLensSettings,
+  InspectLensSettings,
   MultiSelectItem,
   OutputFormat,
   RectBox,
@@ -371,7 +371,7 @@ export interface OverlayCallbacks {
   onRemoveTrayItem: (id: string) => void;
 }
 
-export class HoverLensOverlay {
+export class InspectLensOverlay {
   private host: HTMLDivElement | null = null;
   private shadow: ShadowRoot | null = null;
   private rootEl: HTMLDivElement | null = null;
@@ -393,18 +393,18 @@ export class HoverLensOverlay {
     return this.shadow;
   }
 
-  ensureMounted(settings: HoverLensSettings): void {
+  ensureMounted(settings: InspectLensSettings): void {
     if (this.host && this.host.isConnected) {
       this.applySettings(settings);
       return;
     }
 
     // Remove any stray host if somehow present
-    const existing = document.querySelector('[data-hoverlens-host="true"]');
+    const existing = document.querySelector('[data-inspectlens-host="true"]');
     if (existing) existing.remove();
 
     const host = document.createElement('div');
-    host.setAttribute('data-hoverlens-host', 'true');
+    host.setAttribute('data-inspectlens-host', 'true');
     host.style.cssText =
       'all: initial; position: fixed; inset: 0; pointer-events: none; z-index: 2147483647; contain: strict;';
 
@@ -479,7 +479,7 @@ export class HoverLensOverlay {
     this.trayEl = tray;
   }
 
-  applySettings(settings: HoverLensSettings): void {
+  applySettings(settings: InspectLensSettings): void {
     if (this.rootEl) this.rootEl.setAttribute('data-theme', settings.theme);
     if (this.highlightEl) {
       this.highlightEl.setAttribute('data-style', settings.highlightStyle);
@@ -512,7 +512,7 @@ export class HoverLensOverlay {
     snap: ElementSnapshot,
     cursorX: number,
     cursorY: number,
-    settings: HoverLensSettings,
+    settings: InspectLensSettings,
     forceDetailed = false,
   ): void {
     if (!this.popupEl) return;

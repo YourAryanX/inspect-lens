@@ -1,4 +1,4 @@
-# HoverLens Testing & Verification Matrix
+# InspectLens Testing & Verification Matrix
 
 ## Automated Test Suites
 

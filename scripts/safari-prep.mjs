@@ -9,7 +9,7 @@ if (!fs.existsSync(chromeBuildDir)) {
   process.exit(1);
 }
 
-console.log('HoverLens Safari Conversion Prep');
+console.log('InspectLens Safari Conversion Prep');
 console.log('--------------------------------');
 console.log(`Source MV3 build: ${chromeBuildDir}`);
 console.log(`Target Xcode dir: ${safariOutDir}`);
@@ -21,7 +21,7 @@ if (process.platform !== 'darwin') {
   console.log('Safari Web Extension conversion requires macOS + Xcode.');
   console.log('On macOS, run:');
   console.log(
-    `  xcrun safari-web-extension-converter "${chromeBuildDir}" --project-location "${safariOutDir}" --app-name "HoverLens" --bundle-identifier "com.hoverlens.extension" --macos-only --no-open`,
+    `  xcrun safari-web-extension-converter "${chromeBuildDir}" --project-location "${safariOutDir}" --app-name "InspectLens" --bundle-identifier "com.inspectlens.extension" --macos-only --no-open`,
   );
   process.exit(0);
 }
@@ -35,9 +35,9 @@ execFileSync(
     '--project-location',
     safariOutDir,
     '--app-name',
-    'HoverLens',
+    'InspectLens',
     '--bundle-identifier',
-    'com.hoverlens.extension',
+    'com.inspectlens.extension',
     '--macos-only',
     '--no-open',
   ],

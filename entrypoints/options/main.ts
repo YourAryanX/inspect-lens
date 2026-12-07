@@ -6,7 +6,7 @@ import {
   replaceSettings,
   saveSettings,
 } from '../../src/browser/storage';
-import type { HoverLensSettings, TokenOptimizationLevel } from '../../src/core/types';
+import type { InspectLensSettings, TokenOptimizationLevel } from '../../src/core/types';
 import { initTooltips } from '../../src/ui/tooltip';
 
 const RESERVED_SHORTCUTS = new Set([
@@ -64,7 +64,7 @@ function renderOrigins(
   }
 }
 
-function updateLivePreview(s: HoverLensSettings): void {
+function updateLivePreview(s: InspectLensSettings): void {
   const highlight = document.getElementById('previewHighlight');
   const measure = document.getElementById('previewMeasure');
   const card = document.getElementById('previewCard');
@@ -75,7 +75,7 @@ function updateLivePreview(s: HoverLensSettings): void {
   if (measure) measure.classList.toggle('hidden', !s.showMeasurements);
   if (card) card.setAttribute('data-density', s.popupDensity);
 
-  const previewSelectors: Record<HoverLensSettings['defaultFormat'], string> = {
+  const previewSelectors: Record<InspectLensSettings['defaultFormat'], string> = {
     compact: '[data-testid="save-changes"]',
     css: '[data-testid="save-changes"]',
     xpath: '//button[@id="save-btn"]',
@@ -137,7 +137,7 @@ async function init(): Promise<void> {
     onboardingCard?.classList.add('hidden');
   });
 
-  const checkboxIds: (keyof HoverLensSettings)[] = [
+  const checkboxIds: (keyof InspectLensSettings)[] = [
     'enabled',
     'includeParentContext',
     'showMeasurements',
@@ -148,7 +148,7 @@ async function init(): Promise<void> {
     'historyEnabled',
   ];
 
-  const selectIds: (keyof HoverLensSettings)[] = [
+  const selectIds: (keyof InspectLensSettings)[] = [
     'activationKey',
     'theme',
     'popupPlacement',
@@ -159,13 +159,13 @@ async function init(): Promise<void> {
     'batchFormat',
   ];
 
-  const shortcutIds: (keyof HoverLensSettings)[] = [
+  const shortcutIds: (keyof InspectLensSettings)[] = [
     'toggleShortcut',
     'copyCurrentShortcut',
     'toggleDetailsShortcut',
   ];
 
-  const csvIds: (keyof HoverLensSettings)[] = [
+  const csvIds: (keyof InspectLensSettings)[] = [
     'testIdAttributes',
     'attributeAllowList',
     'attributeDenyList',
@@ -182,7 +182,7 @@ async function init(): Promise<void> {
     }
   }
 
-  function populateForm(s: HoverLensSettings): void {
+  function populateForm(s: InspectLensSettings): void {
     for (const id of checkboxIds) {
       const el = document.getElementById(id) as HTMLInputElement | null;
       if (el) el.checked = Boolean(s[id]);
@@ -332,7 +332,7 @@ async function init(): Promise<void> {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'hoverlens-settings.json';
+    a.download = 'inspectlens-settings.json';
     a.click();
     URL.revokeObjectURL(url);
   });
@@ -345,7 +345,7 @@ async function init(): Promise<void> {
     const file = importFile.files?.[0];
     if (!file) return;
     try {
-      const parsed = JSON.parse(await file.text()) as HoverLensSettings;
+      const parsed = JSON.parse(await file.text()) as InspectLensSettings;
       settings = await replaceSettings(parsed);
       document.documentElement.setAttribute('data-theme', settings.theme);
       populateForm(settings);

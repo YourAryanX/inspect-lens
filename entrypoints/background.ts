@@ -46,7 +46,7 @@ async function copyInBackground(text: string): Promise<boolean> {
   if (hasOffscreen) {
     try {
       const res = (await browser.runtime.sendMessage({
-        type: 'HOVERLENS_OFFSCREEN_COPY',
+        type: 'INSPECTLENS_OFFSCREEN_COPY',
         text,
       })) as { ok?: boolean } | undefined;
       if (res?.ok) return true;
@@ -91,14 +91,14 @@ export default defineBackground(() => {
     const msg = message as ExtensionMessage | undefined;
     if (!msg) return false;
 
-    if (msg.type === 'HOVERLENS_COPY_BACKGROUND') {
+    if (msg.type === 'INSPECTLENS_COPY_BACKGROUND') {
       copyInBackground(msg.text)
         .then((ok) => sendResponse({ ok }))
         .catch(() => sendResponse({ ok: false }));
       return true;
     }
 
-    if (msg.type === 'HOVERLENS_ADD_HISTORY') {
+    if (msg.type === 'INSPECTLENS_ADD_HISTORY') {
       addHistoryItem(msg.item)
         .then(() => sendResponse({ ok: true }))
         .catch(() => sendResponse({ ok: false }));

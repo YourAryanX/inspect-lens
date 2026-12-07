@@ -1,6 +1,6 @@
 import { copyTextWithLadder } from '../src/browser/clipboard';
 import type { ExtensionMessage } from '../src/browser/messages';
-import { HoverLensOverlay } from '../src/browser/overlay';
+import { InspectLensOverlay } from '../src/browser/overlay';
 import { getSettings, subscribeSettings } from '../src/browser/storage';
 import { analyzeElement } from '../src/core/element-analyzer';
 import { detectElementAtPoint, walkElementHierarchy } from '../src/core/element-detector';
@@ -20,7 +20,7 @@ import {
   DEFAULT_SETTINGS,
   type ElementSnapshot,
   type HistoryItem,
-  type HoverLensSettings,
+  type InspectLensSettings,
   type MultiSelectItem,
 } from '../src/core/types';
 
@@ -68,7 +68,7 @@ export default defineContentScript({
       typeof navigator !== 'undefined' &&
       /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
-    let settings: HoverLensSettings = { ...DEFAULT_SETTINGS };
+    let settings: InspectLensSettings = { ...DEFAULT_SETTINGS };
     const stateMachine = new ActivationStateMachine(500);
 
     let activeListenersAttached = false;
@@ -84,7 +84,7 @@ export default defineContentScript({
     let multiSelectItems: MultiSelectItem[] = [];
     let gestureCleanupTimer: number | null = null;
 
-    const overlay = new HoverLensOverlay({
+    const overlay = new InspectLensOverlay({
       onCopyAll: () => {
         void copyMultiSelectBatch();
       },
@@ -260,7 +260,7 @@ export default defineContentScript({
             tokenEstimate: estimateTokens(text),
           };
           browser.runtime
-            .sendMessage({ type: 'HOVERLENS_ADD_HISTORY', item } satisfies ExtensionMessage)
+            .sendMessage({ type: 'INSPECTLENS_ADD_HISTORY', item } satisfies ExtensionMessage)
             .catch(() => {});
         }
       } else {
@@ -313,7 +313,7 @@ export default defineContentScript({
       try {
         // Never intercept clicks on our own overlay tray or manual-copy panel
         const target = event.target as Element | null;
-        if (target?.getAttribute?.('data-hoverlens-host') === 'true') {
+        if (target?.getAttribute?.('data-inspectlens-host') === 'true') {
           return;
         }
 
@@ -639,7 +639,7 @@ export default defineContentScript({
     browser.runtime.onMessage.addListener((message: unknown) => {
       const msg = message as ExtensionMessage | undefined;
       if (!msg) return false;
-      if (msg.type === 'HOVERLENS_TOGGLE_INSPECT') {
+      if (msg.type === 'INSPECTLENS_TOGGLE_INSPECT') {
         if (isSiteDisabled()) return false;
         const next = stateMachine.toggleSticky();
         if (next === 'ACTIVE') {

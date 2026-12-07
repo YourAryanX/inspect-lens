@@ -1,4 +1,4 @@
-# HoverLens
+# InspectLens
 
 **The universal, privacy-first, AI-ready web element inspector.**
 
@@ -12,8 +12,8 @@ Designed for developers using **Claude, ChatGPT, Cursor, Copilot, Antigravity, o
 
 Ready-to-install extension packs are included directly in this repository:
 
-- **Chrome / Edge / Brave / Opera:** [Download `hoverlens-1.0.0-chrome.zip`](./releases/hoverlens-1.0.0-chrome.zip)
-- **Firefox:** [Download `hoverlens-1.0.0-firefox.zip`](./releases/hoverlens-1.0.0-firefox.zip)
+- **Chrome / Edge / Brave / Opera:** [Download `inspectlens-1.0.0-chrome.zip`](./releases/inspectlens-1.0.0-chrome.zip)
+- **Firefox:** [Download `inspectlens-1.0.0-firefox.zip`](./releases/inspectlens-1.0.0-firefox.zip)
 
 ---
 
@@ -21,8 +21,8 @@ Ready-to-install extension packs are included directly in this repository:
 
 ### Google Chrome (also works on Edge, Brave, and Opera)
 
-1. **Download** [`hoverlens-1.0.0-chrome.zip`](./releases/hoverlens-1.0.0-chrome.zip) (click the link above, then click **Download raw file**).
-2. **Unzip** the downloaded `.zip` file into a folder on your computer (for example, `hoverlens-chrome`).
+1. **Download** [`inspectlens-1.0.0-chrome.zip`](./releases/inspectlens-1.0.0-chrome.zip) (click the link above, then click **Download raw file**).
+2. **Unzip** the downloaded `.zip` file into a folder on your computer (for example, `inspectlens-chrome`).
    - *Keep this folder on your computer—do not delete it after installing.*
 3. Open your browser's Extensions page:
    - **Chrome:** type `chrome://extensions` in the address bar and press Enter
@@ -31,13 +31,13 @@ Ready-to-install extension packs are included directly in this repository:
    - **Opera:** type `opera://extensions`
 4. Turn ON **Developer mode** (the toggle switch in the top-right corner).
 5. Click **Load unpacked** (top-left) and select the **unzipped folder** from Step 2 (the folder that contains `manifest.json`).
-6. **Pin HoverLens** from the puzzle-piece Extensions menu in your toolbar so you can easily switch formats or pause it on any site.
+6. **Pin InspectLens** from the puzzle-piece Extensions menu in your toolbar so you can easily switch formats or pause it on any site.
 
-> **Optional for local HTML files (`file://`):** On `chrome://extensions`, click **Details** on HoverLens and turn ON **Allow access to file URLs**.
+> **Optional for local HTML files (`file://`):** On `chrome://extensions`, click **Details** on InspectLens and turn ON **Allow access to file URLs**.
 
 ### Mozilla Firefox
 
-1. **Download** [`hoverlens-1.0.0-firefox.zip`](./releases/hoverlens-1.0.0-firefox.zip).
+1. **Download** [`inspectlens-1.0.0-firefox.zip`](./releases/inspectlens-1.0.0-firefox.zip).
 2. Open `about:debugging#/runtime/this-firefox` in Firefox.
 3. Click **Load Temporary Add-on…** and select the downloaded `.zip` file (or the `manifest.json` inside it after unzipping).
    - *Note: Temporary add-ons stay loaded until Firefox closes; permanent installation requires signing via Mozilla AMO.*
@@ -54,13 +54,13 @@ On macOS, `scripts/safari-prep.mjs` runs `xcrun safari-web-extension-converter` 
 
 ---
 
-## How to Use HoverLens
+## How to Use InspectLens
 
 1. **Open any normal website** (for example `https://example.com` — browser-internal pages like `chrome://` cannot be inspected by any extension).
 2. **Hold `Ctrl`** (or **`Cmd`** on macOS) and move your mouse over any element on the page.
    - A clean highlight box and a compact floating card appear beside your cursor.
 3. **Left-click or Right-click** while holding `Ctrl`:
-   - HoverLens copies the description to your clipboard and shows **`Copied to clipboard ✓`**.
+   - InspectLens copies the description to your clipboard and shows **`Copied to clipboard ✓`**.
    - Links won't open, forms won't submit, and right-click menus won't pop up while copying.
 4. **Release `Ctrl`** and paste (`Ctrl+V`) into your AI coding agent. The website immediately works normally again.
 
@@ -149,13 +149,13 @@ npm run test:e2e       # Playwright E2E suite against dist/chrome-mv3
 
 ## Privacy & Security
 
-- **100% Local:** HoverLens makes zero network requests, collects zero analytics, and takes zero screenshots. See [PRIVACY.md](./PRIVACY.md) for full permission details.
+- **100% Local:** InspectLens makes zero network requests, collects zero analytics, and takes zero screenshots. See [PRIVACY.md](./PRIVACY.md) for full permission details.
 - **No Sensitive Inputs:** Never reads `password` values, form input values, cookies, or `localStorage`/`sessionStorage`. Automatically redacts secret query parameters (`token`, `auth`, `sig`, `key`, `password`, etc.) and secret `data-*` attributes.
-- **Untrusted Page Text Warning:** Webpages can contain hidden or adversarial text aimed at AI agents (prompt injection). HoverLens collapses whitespace, strips control characters, escapes quotes, and truncates strings—**always treat copied page text as untrusted data when pasting into an AI agent.**
+- **Untrusted Page Text Warning:** Webpages can contain hidden or adversarial text aimed at AI agents (prompt injection). InspectLens collapses whitespace, strips control characters, escapes quotes, and truncates strings—**always treat copied page text as untrusted data when pasting into an AI agent.**
 
 ## Known Limitations
 
 - **Restricted Browser Pages:** `chrome://`, `edge://`, `about:`, extension web stores, built-in PDF viewers, and other extensions' pages cannot be inspected.
-- **Closed Shadow DOM:** Content scripts cannot inspect inside closed shadow roots; HoverLens selects the host and flags `inside closed shadow root`.
-- **XPath in Shadow DOM:** XPath cannot cross shadow boundaries; HoverLens emits a shadow-relative CSS selector and notes this limitation.
+- **Closed Shadow DOM:** Content scripts cannot inspect inside closed shadow roots; InspectLens selects the host and flags `inside closed shadow root`.
+- **XPath in Shadow DOM:** XPath cannot cross shadow boundaries; InspectLens emits a shadow-relative CSS selector and notes this limitation.
 - **Cross-Origin Iframes:** Require `all_frames` + host permission; frames blocked by strict CSP/sandbox without `allow-scripts` cannot be inspected.

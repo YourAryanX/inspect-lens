@@ -4,7 +4,7 @@ const MAIN_HTML = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>HoverLens E2E Fixture</title>
+  <title>InspectLens E2E Fixture</title>
   <style>
     body { font-family: sans-serif; margin: 0; padding: 24px; height: 2200px; }
     .section { margin-bottom: 24px; padding: 12px; border: 1px solid #cbd5e1; }
@@ -16,7 +16,7 @@ const MAIN_HTML = `<!doctype html>
   </style>
 </head>
 <body>
-  <h1 id="page-title">HoverLens Fixture</h1>
+  <h1 id="page-title">InspectLens Fixture</h1>
 
   <div class="section">
     <a id="nav-link" href="/target-page?token=topsecret999&tab=info">Go Target</a>

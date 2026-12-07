@@ -8,7 +8,7 @@ import {
   sanitizeUrl,
 } from './redaction';
 import { generateSelectors, getStableClasses, isStableId } from './selector-engine';
-import type { AttributeEntry, ElementSnapshot, HoverLensSettings, RectBox } from './types';
+import type { AttributeEntry, ElementSnapshot, InspectLensSettings, RectBox } from './types';
 
 const DEFAULT_RELEVANT_ATTRS = new Set([
   'href',
@@ -30,7 +30,7 @@ const DEFAULT_RELEVANT_ATTRS = new Set([
 
 function shouldIncludeAttribute(
   name: string,
-  settings: Pick<HoverLensSettings, 'attributeAllowList' | 'attributeDenyList'>,
+  settings: Pick<InspectLensSettings, 'attributeAllowList' | 'attributeDenyList'>,
 ): boolean {
   const lower = name.toLowerCase();
   if (lower === 'value') return false; // Never read input values
@@ -89,12 +89,12 @@ function buildCompactDescriptor(el: Element): string {
 export function analyzeElement(
   detected: DetectedElement,
   settings: Pick<
-    HoverLensSettings,
+    InspectLensSettings,
     | 'testIdAttributes'
     | 'attributeAllowList'
     | 'attributeDenyList'
     | 'includeParentContext'
-  > & { tokenOptimization?: HoverLensSettings['tokenOptimization'] },
+  > & { tokenOptimization?: InspectLensSettings['tokenOptimization'] },
   options: {
     currentOrigin: string;
     frameLabel?: string;

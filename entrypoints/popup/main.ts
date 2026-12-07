@@ -2,7 +2,7 @@ import { clearHistory, getHistory, getSettings, saveSettings } from '../../src/b
 import { resolveActivationModifier } from '../../src/core/state-machine';
 import type {
   HistoryItem,
-  HoverLensSettings,
+  InspectLensSettings,
   OutputFormat,
   TokenOptimizationLevel,
 } from '../../src/core/types';
@@ -12,7 +12,7 @@ const isMac =
   typeof navigator !== 'undefined' &&
   /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
-function formatKeyLabel(settings: HoverLensSettings): string {
+function formatKeyLabel(settings: InspectLensSettings): string {
   const mod = resolveActivationModifier(settings.activationKey, isMac);
   if (mod === 'meta') return 'Cmd';
   if (mod === 'alt') return 'Alt';

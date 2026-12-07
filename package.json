@@ -1,8 +1,8 @@
 {
-  "name": "hoverlens",
+  "name": "inspectlens",
   "version": "1.0.0",
   "private": true,
-  "description": "HoverLens — universal AI-ready web element inspector",
+  "description": "InspectLens — universal AI-ready web element inspector",
   "type": "module",
   "scripts": {
     "dev": "wxt",

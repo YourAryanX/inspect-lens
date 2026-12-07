@@ -1,4 +1,4 @@
-# HoverLens Architecture & Engineering Decisions
+# InspectLens Architecture & Engineering Decisions
 
 ## 1. Environment & Verification Scope (Verified at Project Start)
 
@@ -12,7 +12,7 @@
 
 ## 2. One-Page Architecture Plan
 
-HoverLens is split into three strict layers:
+InspectLens is split into three strict layers:
 
 1. **Pure Core Engine (`src/core/`)** — Zero browser extension API imports (`chrome.*` / `browser.*`). All DOM logic accepts `Document` / `Element` / `Window` interfaces or pure data so it is 100% unit-testable in Vitest/jsdom:
    - `types.ts`: Shared types for settings, inspection results, formats, history, multi-select items, and messages.

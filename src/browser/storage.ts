@@ -1,14 +1,14 @@
-import { DEFAULT_SETTINGS, type HistoryItem, type HoverLensSettings } from '../core/types';
+import { DEFAULT_SETTINGS, type HistoryItem, type InspectLensSettings } from '../core/types';
 
-const SETTINGS_KEY = 'hoverlens_settings';
-const HISTORY_KEY = 'hoverlens_history';
-const ONBOARDED_KEY = 'hoverlens_onboarded';
+const SETTINGS_KEY = 'inspectlens_settings';
+const HISTORY_KEY = 'inspectlens_history';
+const ONBOARDED_KEY = 'inspectlens_onboarded';
 const MAX_HISTORY = 20;
 
-export async function getSettings(): Promise<HoverLensSettings> {
+export async function getSettings(): Promise<InspectLensSettings> {
   try {
     const res = await browser.storage.local.get(SETTINGS_KEY);
-    const stored = res[SETTINGS_KEY] as Partial<HoverLensSettings> | undefined;
+    const stored = res[SETTINGS_KEY] as Partial<InspectLensSettings> | undefined;
     return { ...DEFAULT_SETTINGS, ...(stored || {}) };
   } catch {
     return { ...DEFAULT_SETTINGS };
@@ -16,8 +16,8 @@ export async function getSettings(): Promise<HoverLensSettings> {
 }
 
 export async function saveSettings(
-  patch: Partial<HoverLensSettings>,
-): Promise<HoverLensSettings> {
+  patch: Partial<InspectLensSettings>,
+): Promise<InspectLensSettings> {
   const current = await getSettings();
   const next = { ...current, ...patch };
   await browser.storage.local.set({ [SETTINGS_KEY]: next });
@@ -25,8 +25,8 @@ export async function saveSettings(
 }
 
 export async function replaceSettings(
-  next: HoverLensSettings,
-): Promise<HoverLensSettings> {
+  next: InspectLensSettings,
+): Promise<InspectLensSettings> {
   const merged = { ...DEFAULT_SETTINGS, ...next };
   await browser.storage.local.set({ [SETTINGS_KEY]: merged });
   return merged;
@@ -70,7 +70,7 @@ export async function markOnboarded(): Promise<void> {
 }
 
 export function subscribeSettings(
-  cb: (settings: HoverLensSettings) => void,
+  cb: (settings: InspectLensSettings) => void,
 ): () => void {
   const listener = (
     changes: Record<string, { newValue?: unknown }>,
@@ -78,7 +78,7 @@ export function subscribeSettings(
   ) => {
     if (areaName !== 'local') return;
     if (changes[SETTINGS_KEY]) {
-      const val = changes[SETTINGS_KEY].newValue as Partial<HoverLensSettings> | undefined;
+      const val = changes[SETTINGS_KEY].newValue as Partial<InspectLensSettings> | undefined;
       cb({ ...DEFAULT_SETTINGS, ...(val || {}) });
     }
   };

@@ -96,7 +96,7 @@ async function launchWithExtension(userDataDir: string): Promise<{
     }
   }
   if (!extensionId) {
-    throw new Error('HoverLens extension target did not appear in CDP /json/list');
+    throw new Error('InspectLens extension target did not appear in CDP /json/list');
   }
 
   return {
@@ -132,7 +132,7 @@ async function readClipboard(page: Page): Promise<string> {
   return page.evaluate(async () => navigator.clipboard.readText());
 }
 
-test.describe('HoverLens E2E', () => {
+test.describe('InspectLens E2E', () => {
   let servers: FixtureServers;
   let userDataDir: string;
 
@@ -145,7 +145,7 @@ test.describe('HoverLens E2E', () => {
   });
 
   test.beforeEach(() => {
-    userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoverlens-e2e-'));
+    userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'inspectlens-e2e-'));
   });
 
   test.afterEach(() => {
@@ -181,14 +181,14 @@ test.describe('HoverLens E2E', () => {
       await page.keyboard.down('Control');
       await page.keyboard.press('c');
       await page.keyboard.up('Control');
-      expect(await page.locator('[data-hoverlens-host="true"][data-active="true"]').count()).toBe(0);
+      expect(await page.locator('[data-inspectlens-host="true"][data-active="true"]').count()).toBe(0);
 
       // 2. Hold Ctrl + hover destructive button + left click -> copies Compact, counter stays 0
       const delBox = (await page.locator('#destructive-btn').boundingBox())!;
       await page.keyboard.down('Control');
       await page.mouse.move(delBox.x + delBox.width / 2, delBox.y + delBox.height / 2);
       await page.waitForTimeout(120);
-      expect(await page.locator('[data-hoverlens-host="true"]').count()).toBe(1);
+      expect(await page.locator('[data-inspectlens-host="true"]').count()).toBe(1);
 
       await page.mouse.click(delBox.x + delBox.width / 2, delBox.y + delBox.height / 2);
       await page.waitForTimeout(100);
@@ -390,7 +390,7 @@ test.describe('HoverLens E2E', () => {
         await page.keyboard.down('Control');
         await page.keyboard.up('Control');
       }
-      expect(await page.locator('[data-hoverlens-host="true"][data-active="true"]').count()).toBe(0);
+      expect(await page.locator('[data-inspectlens-host="true"][data-active="true"]').count()).toBe(0);
 
       // Log mousemove dispatch timing
       samples.sort((a, b) => a - b);
